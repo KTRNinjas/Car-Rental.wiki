@@ -13,5 +13,6 @@ Codeception Test Framework
 [Role-ok](https://github.com/KTRNinjas/Car-Rental/wiki/Role)<br>
 
 # Class diagram
-![kép](https://user-images.githubusercontent.com/109238551/184379610-6de00d24-b1d1-4a70-b9c9-4645a9d719f0.png)
+![kép](https://user-images.githubusercontent.com/109238551/184380108-13227b08-7e6a-4071-a980-48b587a17784.png)
+
 
