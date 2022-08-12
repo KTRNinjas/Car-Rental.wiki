@@ -1,6 +1,11 @@
 Welcome to the Car-Rental wiki!
+# Résztvevők:
+**Köböl Nikolett** (nikik6)<br>
+**Tóásó Attila** (NeilTomson)<br>
+**Rajnai Gábor** (rajnaig1)<br>
+
 # Projektünk célja:
-* Egy működőképes autókölcsönző alkalmazás készítése PHP segítségével
+Egy működőképes autókölcsönző alkalmazás készítése PHP segítségével
 ##  Használt Keretrendszerek:
 Codeception Test Framework
 # Oldaltérkép
