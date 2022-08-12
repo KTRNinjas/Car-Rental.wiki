@@ -2,18 +2,18 @@
 * A Filldb.php felelős azért, hogy minden projektrésztvevőnél és az ügyfélnél ugyanazt az adatbázist hozza létre
 * Az itt található metódusok gyűjtik össze a különböző funkciókhoz kapcsolódó CRUD műveleteket
 ## Metódusok
-### Az InitDb($kapcsolat) 
+### Az InitDb(kapcsolat) 
 metódus a Filldb belépési pontja
 1. Dropolja az autokolcsonzo adatbázist
 2. Újra létrehozza az autokolcsonzo adatbázist
 3. Megfuttatja a TablaFelvetele($kapcsolat), Adatfelvetel($kapcsolat),Tablamegvaltoztatas($kapcsolat) metódusokat
-### A TablaFelvetele($kapcsolat) 
+### A TablaFelvetele(kapcsolat) 
 futtatja meg a funkciókhoz beinclude-olt táblakészítő metódusokat
-### Az Adatfelvetel($kapcsolat) 
+### Az Adatfelvetel(kapcsolat) 
 futtatja meg a funkciókhoz beinclude-olt insert metódusokat
-### Tablamegvaltoztatas($kapcsolat) 
+### Tablamegvaltoztatas(kapcsolat) 
 futtatja meg a funkciókhoz beinclude-olt ALTER TABLE metódusokat
-### A Query($kapcsolat,$üzenet,$sql) 
+### A Query(kapcsolat,üzenet,sql) 
 metódust használjuk a query műveletek végreahjtására. a $sql bemenőparaméterrel a mysqli_query megcsinálja a műveletet, ha true-bal tér vissza, akkor a Query metódus hozzákonkatenálja a $üzenet szövegéhez a sikeres volt! stringet, és megváltoztatja a betű színét zöldre ha false-al a sikertelen volt! stringet és megváltoztatja a betű színét pirosra
 ![kép](https://user-images.githubusercontent.com/109238551/184337591-226c4335-8f8e-48bd-b415-ee1964cd4e87.png)
 
@@ -23,11 +23,11 @@ metódust használjuk a query műveletek végreahjtására. a $sql bemenőparam�
 # A Role táblával kapcsolatos műveletek
 A role_data.php file felelős a ROLE táblával kapcsolatos CRUD műveletekért
 ## Metódusok
-### A createRoleTable($kapcsolat) 
+### A createRoleTable(kapcsolat) 
 hozza létre a Role táblát id-vel és role_name-mel
-### Az insertRoles($kapcsolat) 
+### Az insertRoles(kapcsolat) 
 beilleszti a vásárló, főnök, admin, sales, és autófelvevő role-okat a role table-be
-### alterRoleTable($kapcsolat) 
+### alterRoleTable(kapcsolat) 
 teszi az update-et és a delete-et restricteddé, ha van még olyan contact record, ami a törlendő, vagy updatelendő role-hoz tartozik
 <br><br>&emsp;**_Adatbázis integrációs tesztek_**
 * test_if_Role_Data_Table_Created(): Ellenőrzi, hogy a createRoleTable($kapcsolat) "A Role tábla létrehozása Sikeres volt!" üzenettel tér vissza
