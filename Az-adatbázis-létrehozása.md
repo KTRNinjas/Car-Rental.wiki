@@ -14,7 +14,7 @@ futtatja meg a funkciókhoz beinclude-olt insert metódusokat
 ### Tablamegvaltoztatas(kapcsolat) 
 futtatja meg a funkciókhoz beinclude-olt ALTER TABLE metódusokat
 ### A Query(kapcsolat,üzenet,sql) 
-metódust használjuk a query műveletek végreahjtására. a $sql bemenőparaméterrel a mysqli_query megcsinálja a műveletet, ha true-bal tér vissza, akkor a Query metódus hozzákonkatenálja a $üzenet szövegéhez a sikeres volt! stringet, és megváltoztatja a betű színét zöldre ha false-al a sikertelen volt! stringet és megváltoztatja a betű színét pirosra
+metódust használjuk a query műveletek végreahjtására. a sql bemenőparaméterrel a mysqli_query megcsinálja a műveletet, ha true-bal tér vissza, akkor a Query metódus hozzákonkatenálja a üzenet szövegéhez a sikeres volt! stringet, és megváltoztatja a betű színét zöldre ha false-al a sikertelen volt! stringet és megváltoztatja a betű színét pirosra
 ![kép](https://user-images.githubusercontent.com/109238551/184337591-226c4335-8f8e-48bd-b415-ee1964cd4e87.png)
 
 <br><br>&emsp;**_Elfogadási tesztek_**
