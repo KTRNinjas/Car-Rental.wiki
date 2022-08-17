@@ -1,9 +1,11 @@
 # A Filldb.php
-* A Filldb.php felelős azért, hogy minden projektrésztvevőnél és az ügyfélnél ugyanazt az adatbázist hozza létre
+* A Filldb.php a FilldbData.php view-jának tekinthető, felelőssége, hogy behívva megfuttassa a FilldbData initDB($kapcsolat) metódusát
+# A FilldbData.php
+* A FilldbData.php felelős azért, hogy minden projektrésztvevőnél és az ügyfélnél ugyanazt az adatbázist hozza létre
 * Az itt található metódusok gyűjtik össze a különböző funkciókhoz kapcsolódó CRUD műveleteket
 ## Metódusok
 ### Az InitDb(kapcsolat) 
-metódus a Filldb belépési pontja
+metódus a FilldbData belépési pontja
 1. Dropolja az autokolcsonzo adatbázist
 2. Újra létrehozza az autokolcsonzo adatbázist
 3. Megfuttatja a TablaFelvetele($kapcsolat), Adatfelvetel($kapcsolat),Tablamegvaltoztatas($kapcsolat) metódusokat
@@ -38,6 +40,26 @@ teszi az update-et és a delete-et restricteddé, ha van még olyan contact reco
 2. Ellenőrzi, hogyha megróbáljuk törölni a role-t a user törlése nélkül, akkor a role törlése sikertelen
 3. Törli a testusert
 4. Ellenőrzi, hogyha megróbáljuk törölni a role-t a user törlése nélkül, akkor a role törlése sikeres
+
+# A Cars táblával kapcsolatos műveletek
+A car_data.php file felelős a cars táblával kapcsolatos CRUD műveletekért
+## Metódusok
+### A create_cars(kapcsolat)
+hozza létre a cars táblát _id-vel_, _Rendszámmal_, _Alvázszámmal_, _hajtáslánc_id-vel_, _váltótípus_id_-vel, _Evjarat_-tal, _Teljesítmeny_-nyel, _Biztositasi_dij_-jal, _Forgalmi_megujitasanak_ideje-vel_, és _Kivezetve_ mezővel
+### A create_valtotipus(kapcsolat)
+hozza létre a Valtotipus táblát _id_-vel és _Valtotipus_ mezővel
+### A create_hajtaslanc(kapcsolat)
+hozza létre a Hajtáslánc táblát _id_-vel és _Hajtaslanc_ mezővel
+### A fill_valtotipus(kapcsolat)
+tölti fel a Váltótípus táblát _Kézi_ és _Automata_ váltótípussal
+### A fill_hajtaslanc(kapcsolat)
+tölti fel a Váltótípus táblát _Benzines_, _Diesel_ és _Elektromos_ hajtáslánccal
+### A fill_testcars(kapcsolat)
+metódus tölt be tesztautókat az adatbázisba
+### A fill_testAutoTipus(kapcsolat)
+metódus tölt be tesztautótípusokat az adatbázisba
+### A CarsTablamegvaltoztatasa(kapcsolat)
+teszi az update-et és a delete-et cascadeddé, ha törlódik/updatel egy autótípus record, törlődik/update-el a hozzá tartozó egyedi autó is
  
 
 
