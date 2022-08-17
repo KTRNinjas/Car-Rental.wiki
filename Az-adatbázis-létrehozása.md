@@ -60,6 +60,18 @@ metódus tölt be tesztautókat az adatbázisba
 metódus tölt be tesztautótípusokat az adatbázisba
 ### A CarsTablamegvaltoztatasa(kapcsolat)
 teszi az update-et és a delete-et cascadeddé, ha törlódik/updatel egy autótípus record, törlődik/update-el a hozzá tartozó egyedi autó is
+<br><br>&emsp;**_Adatbázis integrációs tesztek_**
+* test_if_cars_table_created(): Ellenőrzi, hogy a create_cars($kapcsolat) "Az egyedi autó tábla létrehozásaSikeres volt!" üzenettel tér vissza
+* test_if_valtotipus_table_created(): Ellenőrzi, hogy a create_valtotipus($kapcsolat) "A váltótípus tábla létrehozásaSikeres volt!" üzenettel tér vissza
+* test_if_hajtaslanc_table_created(): Ellenőrzi, hogy a create_hajtaslanc($kapcsolat); "A hajtáslánc tábla létrehozásaSikeres volt!" üzenettel tér vissza
+* test_if_valtotipus_table_filled_with_elements(): Törli a Váltótípus tábla összes elemét, majd ellenőrzi, hogy a fill_valtotipus($kapcsolat) metódus  betölti e a Kézi és automata váltót az adatbázisba. Először megfuttatja a fill_valtotipus($kapcsolat) metódust, majd csinál egy SQL query-t az összes váltótípusra a db-ben, és ellenőrzi, hogy a kézi és automata váltó szerepel e köztük
+* test_if_hajtaslanc_table_filled_with_elements(): Törli a Hajtaslanc tábla összes elemét, majd ellenőrzi, hogy a fill_hajtaslanc($kapcsolat) metódus  betölti e a Benzines, Diesel és Elektromos hajtásláncot az adatbázisba. Először megfuttatja a fill_hajtaslanc($kapcsolat) metódust, majd csinál egy SQL query-t az összes hajtásláncra a db-ben, és ellenőrzi, hogy a Benzines,Diesel és Elektromos hajtáslánc szerepel e köztük
+* test_if_cars_table_filled_with_elements(): Törli a cars tábla összes elemét, majd ellenőrzi, hogy a fill_testcars($kapcsolat) metódus  betölti e a tesztautókat az adatbázisba. Először megfuttatja a fill_testcars($kapcsolat) metódust, majd csinál egy SQL query-t az összes autóra a db-ben, és ellenőrzi, hogy a tesztautók szerepelnek e köztük
+* test_if_Autotipus_table_filled_with_elements(): Törli az Autótípus tábla összes elemét, majd ellenőrzi, hogy a fill_testAutoTipus($kapcsolat) metódus  betölti e a tesztautótípusokat az adatbázisba. Először megfuttatja a fill_testAutoTipus($kapcsolat) metódust, majd csinál egy SQL query-t az összes autóra a db-ben, és ellenőrzi, hogy a tesztautótípusok szerepelnek e köztük
+* test_if_Cars_table_altered():Ellenőri, hogy a CarsTablamegvaltoztatasa($kapcsolat) metódus "A cars tábla kaszkádolása Sikeres volt!" üzenettel tér e vissza
+* test_if_Cars_table_cascaded_for_autotipus(): 
+1. létrehoz az adatbázisban egy testautót és egy az autóhoz tartozó testautótípust. 
+2. Ellenőrzi, hogyha töröljük a teszt autótpust, akkor a tesztautóra indított query üres tömbbel tér vissza
  
 
 
