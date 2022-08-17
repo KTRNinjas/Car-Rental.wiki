@@ -20,7 +20,7 @@ metódust használjuk a query műveletek végreahjtására. a sql bemenőparamé
 ![kép](https://user-images.githubusercontent.com/109238551/184337591-226c4335-8f8e-48bd-b415-ee1964cd4e87.png)
 
 <br><br>&emsp;**_Elfogadási tesztek_**
-* test_if_Role_Tábla_És_Roleok_létrehozása_ÉS_Role_Tábla_Megváltoztatása_sikeres_volt_message_displayed(AcceptanceTester $I): Ellenőrzi, hogy a Filldb.php sikeres üzenetet printel e a ROLE táblával kapcsolatos műveletekre 
+* test_if_sikeres_volt_message_displayed(AcceptanceTester $I): Ellenőrzi, hogy a Filldb.php sikeres üzenetet printel e a CARS és ROLE táblával kapcsolatos műveletekre 
 
 # A Role táblával kapcsolatos műveletek
 A role_data.php file felelős a ROLE táblával kapcsolatos CRUD műveletekért
