@@ -59,79 +59,21 @@ A módosítás, törlés, és felvétel gombok megnyomása esetén a honlap vég
 * Az insertCarService($rendszam,$alvazszam,$hajtaslanc_id,$valtotipus_id,$evjarat,$teljesitmeny,$biztositasi_dij,$kilometer,$forgalmi,$autotipus_id) metódus meghívja a car_dao insertCarDAO($rendszam,$alvazszam,$hajtaslanc_id,$valtotipus_id,$evjarat,$teljesitmeny,$biztositasi_dij,$kilometer,$forgalmi,$autotipus_id) metódusát, és az eredménnyel tér vissza.
 * Az updateCarService($rendszam, $alvazszam,$autotipus_id,$hajtaslanc_id,$valtotipus_id,$evjarat,$teljesitmeny,$biztositas,$kilometer,$forgalmi,$kivezetve,$carID)  metódus meghívja a car_dao updateCarDAO($rendszam, $alvazszam,$autotipus_id,$hajtaslanc_id,$valtotipus_id,$evjarat,$teljesitmeny,$biztositas,$kilometer,$forgalmi,$kivezetve,$carID) metódusát.
 * A deleteCarService($carID) meghívja a car_dao deleteCarDAO($carID) metódusát
-
-
-
-
-    A Role-ok létrejötte
-
- Regisztrációkor minden egyes user megkapja automatikusan az 1-es id-jű role-t, ami a Vásárló Role-nak feleltethető meg
-
-    A Role-ok megváltoztatása
-
- Az Admin honlapon lehetséges egy felhasználó Role-ját megváltoztatni.
-Az Admin honlap
-
-    Adatvédelmi okokból az adminisztrátor nem láthatja az összes regisztrált usert, így úgy oldottuk meg a felhasználók listázását, hogy a Contactokat kereshetővé tettük
-    A keresés a Contactok vezeték, keresztnevébek és email címének segítségével történhet. ha ebből a 3 paraméterből valamelyik nem pontos, akkor nem eredményez találatot. A négy input mező egy formban található, amit a name="searchUserRole" nevű gombbal lehet submitolni. Ha nem szerepel a Contact az adatbázisban az adminisztrátor hibaüzenetet kap
-    Ha a keresés találatot eredményez, akkor megjelenik a kiválasztott felhasználó vezeték, keresztneve, email címe, és egy legördülő listában kiválasztva jelenlegi Role-ja, valamint egy módosítás gomb name="RoleSubmit" paraméterrel, amit az AdminController searchForUserRole() metódusa hoz létre. Ha ilyen vezeték és keresztnevű és email című felhasználó szerepel az adatbázisban, akkor kiprintelődik a vezeték, keresztnév, email, és egy role-okat tartalmazó legördülő lista a user mostani role-jával kiválasztva
-    Az új role kiválasztásával és a módosítás gomb megnyomásával a kiválasztott felhasználó Role-ja update-elődött
-
-
-
- Elfogadási tesztek
-
-    test_Admin_with_nonexistent_user(): ellenőrzi, hogyha olyan vezeték és keresztnevet és email címet keresünk, ami nincs az adatbázisban, akkor nyomtatódjék ki a Nincs ilyen ember az adatbázisban üzenet
-    test_Admin_with_existing_user():ellenőrzi, hogy az adatbázisban szereplő userrel kinyomtatódik a user vezeték, keresztneve, email címe, létrejön a legördülő menü az összes létező role-al, és az összes role közül az van kiválasztva, ami a user jelenlegi roleja. Ezután megváltoztatja és el is menti a kiválasztott user role-ját, mindig ráfrissít a lapra, és ellenőrzi, hogy az új role van e kiválasztva a usernek. Végül visszaállítja a user role-ját az eredetire.
-
-Az AdminController
-
-    Az AdminController searchForUserRole() metódusa figyeli, hogy az Admin honlapon megnyomták e a keresés gombot.
-
-    Ha megnyomták, küld egy kérést a RoleService getRoleIDAndRoleNameOfAUserService($email, $vezeteknev, $keresztnev) metódusának, ahová a kért paramétereket a $_POST globális változóból szedi ki.
-    Ha a getRoleIDAndRoleNameOfAUserService($email, $vezeteknev, $keresztnev) metódus üres tömbbel tér vissza, akkor kiprinteli a Nincs ilyen ember az adatbázisban üzenetet
-    Ha a getRoleIDAndRoleNameOfAUserService($email, $vezeteknev, $keresztnev) metódus NEM üres tömbbel tér vissza, akkor kinyomtat egy formba ágyazott table-t, rak bele egy rejtett mezőt a user-id-jével beégetve a user vezeték, keresztneve és email címe, aztán meghívja az AdminController createRoleLegördülő($roleID, $isTest = false, $testData = []) nevű metódusát.
-
-    A createRoleLegördülő($roleID, $isTest = false, $testData = []) metódus felelős a Role-okat tartalmazó legördülő lista kiprinteléséért. Nem tesztüzemben fogadja az adott felhasználóhoz tartozó jelenlegi Role id-jét.
-
-    Meghívja a RoleService getAllRolesService() metódusát, ami az összes db-ben szerepló role-lal tér vissza.
-    Kinyomtatja a getAllRoleService() eredményeit. Az Adminisztrátor számára látható placeholder a role_name lesz, a value pedig a role-id
-    Ha a printelendő role-id éppen az, amivel a függvényt meghívták, akkor egy selected attribútumot is printel a tagbe
-
-    Az updateRoleController figyeli, hogy megnyomták e a name="RoleSubmit" nevű gombot
-
-    ha megnyomták akkor kiszedi a $_POST-ból a user id-t és a role-id-t, és meghívja a RoleService updateRoleService($user_id, $role_id); nevű metódusát.
-    Végül a header(Location/Admin true,303) metódussal redirectel az admin honlapra, ily módon az elfelejti a POST paramétereket.
-
-
-
- Unit tesztek
-
-    test_if_vasarlo_Is_Preselected_in_legördülő(): ellenőrzi, hogy a createRoleLegördülő($role_id,$isTest,$testData[]) metódus tesztadatokkal és a Service felé való összeköttetéssel elvágva a Vásárló option-re rakja a selected tag-et, ha a vásárló role_id-jét adjuk be a metódusba.
-    test_if_admin_Is_Preselected_in_legördülő(): ellenőrzi, hogy a createRoleLegördülő($role_id,$isTest,$testData[]) metódus tesztadatokkal és a Service felé való összeköttetéssel elvágva az Admin option-re rakja a selected tag-et, ha az admin role_id-jét adjuk be a metódusba.
-    test_if_fonok_Is_Preselected_in_legördülő(): ellenőrzi, hogy a createRoleLegördülő($role_id,$isTest,$testData[]) metódus tesztadatokkal és a Service felé való összeköttetéssel elvágva a Főnök option-re rakja a selected tag-et, ha a főnök role_id-jét adjuk be a metódusba.
-
-A RoleService
-
-    A getAllRolesService() metódus visszatér a role_dao ban szerepló getAllRoles() metódus eredményeivel
-    getRoleIDAndRoleNameOfAUserService($email, $vezeteknev, $keresztnev) visszatér a role_dao ban szerepló getRoleIDAndRoleNameOfAUser($email, $vezeteknev, $keresztnev) eredményeivel
-    Az updateRoleService($user_id, $role_id) visszatér a role_dao ban szerepló updateRoleDAO($user_id, $role_id) eredményeivel
-
-A RoleDAO
-
-    A getAllRoles() metódus lekérdezi az összes adatbázisban szereplő Role-t, az eredményeken végigiterál, és visszatér az eredménytömbbel
-    A getRoleIDAndRoleNameOfAUser($email, $vezeteknev, $keresztnev) csinál egy lekérdezést a Contact tábla felé, hogy a bemenő paraméterekkel van e record benne, visszatér a táblában szereplő id-vel email címmel, vezetéknévvel és keresztnévvel, a Contacthoz tartozó role_id-vel, és a role_id alapján egy beágyazott lekérdezéssel megadja a role_name-et is.
-
-    Ha a lekérdezés false eredményt ad vissza a függvény üres eredménytömböt küld vissza
-    Ha a lekérdezés resulttal tér vissza, akkor a resultot belefejti egy asszociatív eredménytömbbe, melynek kulcsai az id, vezeték, keresztnév,email, role_id és role_name
-
-    Az updateRoleDAO($user_id, $role_id) a user id alapján update-eli a Contact tábla role_id idegen kulcsát a $role_id bemenő paraméterre.
-
-
-
- Adatbázis integrációs tesztek
-
-    test_if_USER_NOT_FOUND_BY_HIS_NAME_AND_EMAIL(): Ellenőrzi, hogy egy adatbázisban nem szereplő userrel meghívva a getRoleIDAndRoleNameOfAUser($email, $vezeteknev, $keresztnev) metódus üres tömbbel tér vissza
-    test_if_USER_FOUND_BY_HIS_NAME_AND_EMAIL(): Ellenőrzi, hogy egy az adatbázisban szereplő userrel meghívva a getRoleIDAndRoleNameOfAUser($email, $vezeteknev, $keresztnev) metódus egy asszociatív tömbbel tér vissza, melynek értékei az adott userhez tartoznak
-    test_if_all_roles_found_to_fill_legördülő(): Ellenőrzi, hogy a getAllRoles() metódus az összes az adatbázisban szereplő Role-lal tér e vissza
-    test_if_Role_updated_to_fonok(): ellenőrzi, hogy az updateRoleDAO(1, 5); paraméterrel sikeresen updatelte e az 1. id-jű Contact role_id-jét 5-ösre
+### A Car DAO
+* A getAllCars() metódus indít egy lekérdezést a cars adatbázis felé, és lekéri az összes olyan autó id-jét, rendszámát, alvázszámát, évjáratát, teljesítményét, biztosítási díját, forgalmi lejárati idejét és kivezetve dátumát, amiknek a kivezetve dátuma a mai napnál kisebb. Emellett  belső lekérdezésekkel lekérdezi az autó autótípusának márkáját és típusát, az autó hajtásláncának nevét és váltótípusának nevét.<br><br> A lekérdezett autótípusok márkáját és típusát eztán összekonkatenálja, és a többi lekért adattal együtt befejti egy cars nevű számmal indexelt tömbbe, amivel visszatér
+* A getAllAutoTipusDAO() lekérdezi az összes adatbázisban szereplő autótípust, az eredményeket befejti egy autotipusok nevű számmal indexelt tömbbe, amivel visszatér.
+* A getAllAutoTipusDAO() lekérdezi az összes adatbázisban szereplő autótípust, az eredményeket befejti egy autotipusok nevű számmal indexelt tömbbe, amivel visszatér.
+* A getAllHajtaslancDAO() lekérdezi az összes adatbázisban szereplő hajtásláncot, az eredményeket befejti egy hajtaslancok nevű számmal indexelt tömbbe, amivel visszatér.
+* A getAllValtotipusDAO() lekérdezi az összes adatbázisban szereplő váltótípust, az eredményeket befejti egy véatotipusok nevű számmal indexelt tömbbe, amivel visszatér.
+* Az insertCarDAO($rendszam, $alvazszam, $hajtaslanc_id, $valtotipus_id, $evjarat, $teljesitmeny, $biztositasi_dij, $kilometer, $forgalmi, $autotipus_id) beilleszti a paraméterlista alapján az autót az adatbázisba, és a $ok nevű booleannal visszatér, ami megmondja, hogy az adatbázisművelet sikeres volt e
+* Az  updateCarDAO($rendszam, $alvazszam, $autotipus_id, $hajtaslanc_id, $valtotipus_id, $evjarat, $teljesitmeny, $biztositas, $kilometer, $forgalmi, $kivezetve, $carID) a paraméterlista alapján módosítja a $carId id-jű autót az adatbázisban, és a $ok nevű booleannal visszatér, ami megmondja, hogy az adatbázisművelet sikeres volt e
+* A deleteCarDAO($carID) a $carID id alapján törli az adott autót az adatbázisból, és a $ok nevű booleannal visszatér, ami megmondja, hogy az adatbázisművelet sikeres volt e
+<br><br>&emsp;**_Adatbázis integrációs tesztek_**
+* test_if_getAllCars_gets_All_Cars(): Ellenőrzi, hogy a car_dao getAllCars() metódusát meghívva a car dao a bent szereplő paraméterekkel rendelkező kocsikkal tér e vissza
+* test_if_getAllAutotipusDao_gets_All_Autotipus(): Ellenőrzi, hogy a getAllAutotipusDao() metódust meghívva a filldb által betöltött összes autótípus márkájával és fajtájával tér e vissza
+* test_if_getAllHajtaslancDao_gets_All_Hajtaslanc(): Ellenőrzi, hogy a getAllHajtaslancDao() metódust meghívva a benzines, elektromos és diesel opciókkal, és id-kkel tér e vissza
+* test_if_getAllValtotipusDao_gets_All_Valtotipus(): Ellenőrzi, hogy a getAllValtotipusDao() metódust meghívva a kézi és automata opciókkal, és id-kkel tér e vissza
+* test_if_insertCarDao_inserts_testcar(): Ellenőrzi, hogy egy test-001 rendszámmal, és egyéb paraméterekkel ellátott autót az insertCarDAO($rendszam, $alvazszam, $hajtaslanc_id, $valtotipus_id, $evjarat, $teljesitmeny, $biztositasi_dij, $kilometer, $forgalmi, $autotipus_id) beilleszt e az adatbázisba, azaz az insertCarDAO vissztérési értéke true e.
+* test_if_updateCarDao_updates_testcar(): Egy, a rendszámra történő lekérdezéssel megkeresi, majd ellenőrzi, hogy a test_if_insertCarDao_inserts_testcar() teszt során beiktatott kocsi mezőit módosítva, és a Kivezetve dátumot nullon hagyva az updateCarDAO($rendszam, $alvazszam, $autotipus_id, $hajtaslanc_id, $valtotipus_id, $evjarat, $teljesitmeny, $biztositas, $kilometer, $forgalmi, $kivezetve, $carID) true-val tér e vissza, majd a kivezetve értékét valódi dátumra állítva is true-val tér e vissza
+* test_if_deleteCarDao_deletes_testcar(): Egy, a rendszámra történő lekérdezéssel megkeresi, majd ellenőrzi, hogy a test_if_updateCarDao_updates_testcar() teszt során módosított 
+autó carID-jével meghívva a deleteCarDAO($carID) metódus true-val tér vissza
