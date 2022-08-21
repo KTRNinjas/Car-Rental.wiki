@@ -1,18 +1,55 @@
 Az egyedi autók az autókölcsönzőben elérhető konkrét kocsik.
 
 # Adatbázis szerkezet
-## A Tábla mezői
+## A Cars Tábla mezői
 
-    id
-    role_name: Varchar mező, ahol az adott role neve szerepel
+* id
+* Rendszám: Varchar mező, ahol a kocsi rendszáma szerepel
+* Alvázszám: Varchar mező, ahol a kocsi alvázszáma szerepel szerepel
+* hajtaslanc_id: unsigned int mező,  Hajtáslánc táblában található hajtáslánc id-ja
+* valtotipus_id: unsigned int mező, a Váltótípus táblában található váltótípus id-ja
+* Evjarat: int mező, az autó gyártási éve
+* teljesitmeny: int mező: Az autó teljesítménye kW-ban
+* Biztositasi_dij: int mező, az autó éves biztosítási díja
+* km: int mező, a kilométeróra állás
+* Forgalmi_megujitasanak_ideje: date mező, mikor jár le az autó forgalmija
+* Autotipus_id: unsigned int mező,  az Autótípus táblában található autótípus id-ja
+* Kivezetve: nullable date mező: Az autó eladásának/szanálásának dátuma
 
-Kapcsolatok
+### Kapcsolatok
 
-    A Role tábla az adatbázisban a Contact táblával áll egy a többhöz kapcsolatban, azaz egy Role-hoz több user tartozhat, egy user viszont csak egy role-hoz tartozhat.
-    Az idegen kulcs a Contact tábla Role_id oszlopában van elraktározva
-    Az egyedi Role update és deletelése esetén az adatbázis megköveteli, hogy a role megváltoztatása, vagy törlése csak akkor történhet meg, ha nem tartozik hozzá Contact.
+* A Cars tábla az adatbázisban a Hajtáslánc táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz egy hajtáslánc tartozhat, de több autó tartozhat egy hajtáslánchoz. Az idegen kulcs a cars táblán található hajtaslanc_id.
+* A Cars tábla az adatbázisban a Váltótípus táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz egy váltótípus tartozhat, de több autó tartozhat egy váltótípushoz.Az idegen kulcs a cars táblán található valtotipus_id.
+* A Cars tábla az adatbázisban az Autótipus táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz egy Autótípus tartozhat, de több autó tartozhat egy Autótípushoztípushoz.Az idegen kulcs a cars táblán található Autotipus_id.
+* Az Autotipus tábla update-elése és deletelése esetén a car tábla automatikusan updatelődik/deletelődik, cascade kapcsolatban vannak.
 
-Role funkciók
+# Egyedi autó funkciók
+## Egyedi autó felvétele/módosítása/törlése
+Az Autofelvetel honlapon lehetséges egyedi autókat felvenni, módosítani, vagy törölni
+### Az Autofelvetel honlap
+Az autófelvétel honlap listázza ki az adatbázisban található, még nem kivezetett autókat. Az autó összes tulajdonsága szerkeszthető input mezőkben van letárolva, amihez egyedi form tartozik. A mentés gomb megnyomására a tulajdonságok módosíthatóak, a törlés gomb megnyomásával az autó törlhető az adatbázisból.<br>
+![kép](https://user-images.githubusercontent.com/109238551/185793041-e5958dd9-4b91-4084-af12-afce13666ad9.png)
+<br> A hajtáslánc, a váltótípus, és az autótípus legördülő listák segítségével tölthető ki. Mindegyik legördülő tartalmaz egy Válasszon típust opciót, amire az autó nem frissíthető.<br><br>
+Az autótípus legördülő tartalmaz egy "Új autótípus felvétele" opciót, amire kattintva az Autotipusfelvevo honlapra jutunk el.<br><br>
+Az Autofelvetel honlap alján található mezők kitöltésével és az "Új autó felvétele" gomb megnyomásával új autó vehető fel az adatbázisba.<br><br>
+A módosítás, törlés, és felvétel gombok megnyomása esetén a honlap végigmegy egy Post-Redirect-Get cikluson, ezért rögtön frissül, a módosult adatok azonnal láthatóakká válnak, amennyiben a módosítás sikeres volt.
+<br><br>&emsp;**_Elfogadási tesztek_**
+* AutofelvevoCest.test_insert_testcar(): 
+1. Ellenőrzi, hogy a Filldb-ben felvett tesztautók összes adata látható e a honlapon
+2. Beilleszt egy új tesztautót az adatbázisba tesztparaméterekkel és ellenőrzi, hogy frissítés után a tesztautó paraméterei megjelennek e a honlapon
+3. Egyenként megváltoztatja a tesztautó összes mezőjét, és ellenőrzi, hogy a módosítások frissítés után láthatóak e a honlapon
+4. Törli a tesztautót, és ellenőrzi, hogy az utolsó autó a honalpon ne a tesztautó legyen
+### A Car Controller
+* A  car_controller initCarController() metódusa hívja meg a car_service getAllCarsService() metódusát, ami az összes az adatbázisban találtható még nem kivezetett autóval tér vissza. Ezeket az autókat tartalmazó cars tömböt befejti egy globális változóba
+* A makeHeader() metódus kinyomtatja a grid fölötti fejlécet
+![kép](https://user-images.githubusercontent.com/109238551/185794433-563791d6-c831-40ef-a30e-66720b340bd7.png)
+* A printCarsInDB() metódus kiszedi a $GLOBALS-ból a cars tömböt, és a tömb minden egyes eleméhez printel egy formot.<br><br>A legelső sorhoz meghívja a makeHeader metódust, hogy a header ugyanakkora legyen, mint az alatta elhelyezkedő inputok<br><br> A formon belül nyomtat egy rejtett mezőt, ami az autó id-jét fogja tartalmazni CarID névvel, illetve az összes input mező value-jának beállítja a cars tömbben található értéket.<br><br>Végül printel egy "Mentés" (name=updateCar) és "Törlés"(name=deleteCar) nevű gombot, amivel a nyomtatott form beküldhető. Mivel jelenleg az inputok egy 12-es gridben helyezkednek el, ezért meghívja a printSomeGridItems() metódust is, ami azért szükséges, hogy a két gomb ne elcsúszva jelenjen meg az Autofelvetel honlapon.
+* A printSomeGrids() metódus nyomtat 9 grid-itemet a mentés és törlés gombok után, hogy azok az inputmezők alatt helyezkedjenek el
+* Az updateCarController() figyeli, hogy megnyomták e az updateCar gombot. Ha igen, akkor kiszedi a $_POST-ból az összes input value-ját és a CarID rejtett input value-ját, majd ezekkel meghívja a car_service updateCarService($rendszam, $alvazszam, $autotipus_id, $hajtaslanc_id, $valtotipus_id, $evjarat, $teljesitmeny, $biztositas, $kilometer, $forgalmi, $kivezetve, $carID) metódusát. Végül egy header('Location: /Autofelvetel', true, 303); utasítással frissíti a honlapot, ezáltal eltűntetve a $_POST paramétereket és megmutatja a frissített értékeket az Autoflevetel honlapon
+
+
+
+
 
     A Role-ok létrejötte
 
