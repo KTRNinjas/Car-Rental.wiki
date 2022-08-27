@@ -6,6 +6,8 @@ Welcome to the Car-Rental wiki!
 
 # Projektünk célja:
 Egy működőképes autókölcsönző alkalmazás készítése PHP segítségével
+## Használt programnyelvek:
+HTML:5, CSS, Javascript, PHP
 ##  Használt Keretrendszerek:
 Codeception Test Framework
 # Oldaltérkép
