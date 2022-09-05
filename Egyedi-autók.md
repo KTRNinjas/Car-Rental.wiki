@@ -22,6 +22,7 @@ Az egyedi autók az autókölcsönzőben elérhető konkrét kocsik.
 * A Cars tábla az adatbázisban a Váltótípus táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz egy váltótípus tartozhat, de több autó tartozhat egy váltótípushoz.Az idegen kulcs a cars táblán található valtotipus_id.
 * A Cars tábla az adatbázisban az Autótipus táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz egy Autótípus tartozhat, de több autó tartozhat egy Autótípushoztípushoz.Az idegen kulcs a cars táblán található Autotipus_id.
 * Az Autotipus tábla update-elése és deletelése esetén a car tábla automatikusan updatelődik/deletelődik, cascade kapcsolatban vannak.
+* A Cars tábla az adatbázisban a car-image táblával egy a többhöz kapcsolatban áll, azaz egy autóhoz több kép is tartozhat. Az idegen kulcs a car-image tábla car_id mezőjében található. A cars tábla update-elése vagy deletelése esetén a car-image tábla automatikusan updatelődik, vagy törlődik.
 
 # Egyedi autó funkciók
 ## Egyedi autó felvétele/módosítása/törlése
