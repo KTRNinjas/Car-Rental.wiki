@@ -72,6 +72,24 @@ teszi az update-et és a delete-et cascadeddé, ha törlódik/updatel egy autót
 * test_if_Cars_table_cascaded_for_autotipus(): 
 1. létrehoz az adatbázisban egy testautót és egy az autóhoz tartozó testautótípust. 
 2. Ellenőrzi, hogyha töröljük a teszt autótpust, akkor a tesztautóra indított query üres tömbbel tér vissza
+
+# A Car-Image táblával kapcsolatos műveletek
+A car_image_data.php file felelős a cars táblával kapcsolatos CRUD műveletekért
+## Metódusok
+### A createCarImageTable($kapcsolat)
+hozza létre a car_image táblát _id-vel_, _car_id-vel_, és _path_ mezővel
+### Az alterCarImageTable($kapcsolat)
+kaszkád kapcsolatot hoz létre az autók és a hozzájuk tartozó képek között, azaz ha törlődik egy autó, törlődnek a hozzá tartozó képek is
+
+<br><br>&emsp;**_Adatbázis integrációs tesztek_**
+* test_if_car_image_table_created(): Ellenőrzi, hogy a createCarImageTable($kapcsolat) "A car-images tábla létrehozása Sikeres volt!" üzenettel tér vissza
+* test_if_car_image_table_altered(): Ellenőrzi, hogy az alterCarImageTable($kapcsolat) "A car-images tábla kaszkádolása Sikeres volt!" üzenettel tér vissza
+
+* test_if_images_deleted_after_car_deleted(): 
+1. létrehoz az adatbázisban egy testautót
+2. létrehoz az adatbáziban három, a testautóhoz tartozó test1-2-3 path-ú képrecordot
+3. kitörli a tesztatót
+4. lekérdezi a test1-2-3 path-ú képrecord id-jeit, és akkor megy át, ha a lekérdezés üres tömbbel tér vissza
  
 
 
