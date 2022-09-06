@@ -1,0 +1,1 @@
+# Autotipus lekérdezés
