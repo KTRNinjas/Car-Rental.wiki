@@ -9,7 +9,16 @@
 * Környezetvédelmi_ID: unsigned int mező, a környezetvédelmibesorolás táblában található KörnyezetvédelmiBesorolás id-ja
 
 ### Kapcsolatok
-* A Autotipus tábla az adatbázisban a fajta táblával egy a többhöz kapcsolatban áll, azaz egy autotipushoz egy fajta tartozhat, de több autotipushoz tartozhat egy fajta. Az idegen kulcs a autotipus táblán található Fajta_ID.
-* A Autotipus tábla az adatbázisban a kategoria táblával egy a többhöz kapcsolatban áll, azaz egy autotipushoz egy kategoria tartozhat, de több autotipushoz tartozhat egy kategoria. Az idegen kulcs a autotipus táblán található Kategoria_ID.
-* A Autotipus tábla az adatbázisban a környezetvédelmibesorolás táblával egy a többhöz kapcsolatban áll, azaz egy autotipushoz egy környezetvédelmibesorolás tartozhat, de több autotipushoz tartozhat egy környezetvédelmibesorolás. Az idegen kulcs a autotipus táblán található Környezetvédelmi_ID.
+* Az autotipus tábla az adatbázisban a fajta táblával egy a többhöz kapcsolatban áll, azaz egy autó típushoz egy fajta tartozhat, de több autótpushoz tartozhat egy fajta. Az idegen kulcs a autótípus táblán található Fajta_ID.
+* Az autotipus tábla az adatbázisban a kategoria táblával egy a többhöz kapcsolatban áll, azaz egy autó típushoz egy kategoria tartozhat, de több autótípushoz tartozhat egy kategoria. Az idegen kulcs a autótípus táblán található Kategoria_ID.
+* Az autotipus tábla az adatbázisban a környezetvédelmibesorolás táblával egy a többhöz kapcsolatban áll, azaz egy autó típushoz egy környezetvédelmibesorolás tartozhat, de több autótípushoz tartozhat egy környezetvédelmibesorolás. Az idegen kulcs a autótípus táblán található Környezetvédelmi_ID.
+
+## Autotipus funkciók
+### Új autó típus felvétele/módosítása/törlése
+Az AutoTipusFelvetel honlapon lehetséges új autotupus felvenni, módosítani, vagy törölni
+### Az Autotipusfelvetel honlap
+Ezt nem tudom most megcsinalni kell a PHP admin
+<br><br>&emsp;**_Elfogadási tesztek_**
+
+
 
