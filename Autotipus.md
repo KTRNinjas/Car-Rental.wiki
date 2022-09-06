@@ -16,12 +16,12 @@
 ## Autotipus funkciók
 ### Új autó típus felvétele/módosítása/törlése
 Az AutoTipusFelvetel honlapon lehetséges új autotupus felvenni, módosítani, vagy törölni
-### Az Autotipusfelvetel honlap
+### Autó típus honlap
 Ezt nem tudom most megcsinalni kell a PHP admin
 <br><br>&emsp;**_Elfogadási tesztek_**
 *  test_if_AutotipusSQlmainAndsideTable_message_displayed():
 1. Ellenőrzi, hogy a Filldb-ben felvett összes autó típus tábla és adat fevevődött e
-## Az AutoTipusFelvetel controller
+## Autó típus controller
 * kiiro() Az adatok legördülős kiírásáért fele option tegek közé teszi a kulcsok értékeit
 * A getFajta ($fajta = FajtaFeltoltoService()) metódus meghívja a AutoTipusService FajtaFeltoltoService() metódusát, ami egy az összes fajta értéket tartalmazó tömbbel tér vissza
 Ezután a metódus végigiterál a fajta tömbön, és option tageket printel a kiiro() segíségével.
@@ -31,6 +31,8 @@ Ezután a metódus végigiterál a fajta tömbön, és option tageket printel a 
 Ezután a metódus végigiterál a kornyezetvedelem tömbön, és option tageket printel a kiiro() segíségével.
 * initAutotipusbekuldes() figyel hogy az autotipus honlapon megnyomták e az Autotipusbekuldes (Új autotipus felvétele) gombot.
 * Autotipusbekuldes() ha megnyomták az Autotipusbekuldes gombot  akkor kiszedi a $_POST tömbből az összes beküldött inputot, majd meghívja a AutoTipusService AutotipusAdatAtvevo($marka, $tipus, $fajta, $kategoria, $premium, $kornyezetvedelem); metódusát.
+* printresult() kiirja a fevett adatokat a $GOBALS-ból
+## Autó típus service
 
 
 
