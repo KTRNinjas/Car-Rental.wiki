@@ -1,5 +1,5 @@
 # Az Autotipus Tábla szerkezete
-##  Az Autotipus Tábla mezői
+##  Az Autó típus Tábla mezői
 * ID
 * Márka: VARCHAR mező, ahol a kocsi márkája szerepel
 * Tipus: Varchar mező, ahol a kocsi tipusa szerepel
