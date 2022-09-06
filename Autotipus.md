@@ -19,8 +19,18 @@ Az AutoTipusFelvetel honlapon lehetséges új autotupus felvenni, módosítani, 
 ### Az Autotipusfelvetel honlap
 Ezt nem tudom most megcsinalni kell a PHP admin
 <br><br>&emsp;**_Elfogadási tesztek_**
-* public function test_if_Role_Tábla_És_Roleok_létrehozása_sikeres_volt_message_displayed():
-1. Ellenőrzi, hogy a Filldb-ben felvett autó típus összes adata látható e a honlapon
+*  test_if_AutotipusSQlmainAndsideTable_message_displayed():
+1. Ellenőrzi, hogy a Filldb-ben felvett összes autó típus tábla és adat fevevődött e
+## Az AutoTipusFelvetel controller
+* kiiro() Az adatok legördülős kiírásáért fele option tegek közé teszi a kulcsok értékeit
+* A getFajta ($fajta = FajtaFeltoltoService()) metódus meghívja a AutoTipusService FajtaFeltoltoService() metódusát, ami egy az összes fajta értéket tartalmazó tömbbel tér vissza
+Ezután a metódus végigiterál a fajta tömbön, és option tageket printel a kiiro() segíségével.
+* A getKategoria ($kategoria = KategoriaFeltoltoService()) metódus meghívja a AutoTipusService KategoriaFeltoltoService() metódusát, ami egy az összes kategoria értéket tartalmazó tömbbel tér vissza
+Ezután a metódus végigiterál a fajta tömbön, és option tageket printel a kiiro() segíségével.
+* A getKornyezetVedelem ($kornyezetvedelem = KornyezetVedelemFeltoltoService()) metódus meghívja a AutoTipusService KornyezetVedelemFeltoltoService() metódusát, ami egy az összes kornyezetvedelem értéket tartalmazó tömbbel tér vissza
+Ezután a metódus végigiterál a kornyezetvedelem tömbön, és option tageket printel a kiiro() segíségével.
+* initAutotipusbekuldes() figyel hogy az autotipus honlapon megnyomták e az Autotipusbekuldes (Új autotipus felvétele) gombot.
+* Autotipusbekuldes() ha megnyomták az Autotipusbekuldes gombot  akkor kiszedi a $_POST tömbből az összes beküldött inputot, majd meghívja a AutoTipusService AutotipusAdatAtvevo($marka, $tipus, $fajta, $kategoria, $premium, $kornyezetvedelem); metódusát.
 
 
 
