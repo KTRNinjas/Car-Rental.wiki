@@ -36,11 +36,11 @@ Ezután a metódus végigiterál a kornyezetvedelem tömbön, és option tageket
 * FajtaFeltoltoService() metódus meghívja a AutoTipusDAO FajtaFeltoltoDAO() metódusát, és az eredménnyel tér vissza.
 * KategoriaFeltoltoService() metódus meghívja a AutoTipusDAO KategoriaFeltoltoDAO() metódusát, és az eredménnyel tér vissza.
 * KornyezetVedelemFeltoltoService() metódus meghívja a AutoTipusDAO KornyezetVedelemFeltoltoDAO() metódusát, és az eredménnyel tér vissza.
+* AutotipusAdatAtvevo() a contollerből kapott adatokat dolgozza fel és a prémium változott alakitja átt boolean valtozóból saját számmal értemezhető kategoriába 1 kategoria ha ha prémium az auto 0 kategoria ha nem prémuim majd ezt az adatott vissza tölti az AutoTipusTarolo metodus segitségével a az adatbázisba.
 ## Autó típus 
 * A FajtaFeltoltoDAO() lekérdezi az összes adatbázisban szereplő fajtát, az eredményeket befejti egy fajta nevű számmal indexelt tömbbe, amivel visszatér.
 * A KategoriaFeltoltoService() lekérdezi az összes adatbázisban szereplő kategória, az eredményeket befejti egy kategória nevű számmal indexelt tömbbe, amivel visszatér.
 * A KornyezetVedelemFeltoltoDAO() lekérdezi az összes adatbázisban szereplő környezetvédelmi besorolásával, az eredményeket befejti egy környezetvédelmi besorolás nevű számmal indexelt tömbbe, amivel visszatér.
-* AutotipusAdatAtvevo() a contollerből kapott adatokat dolgozza fel és a prémium változott alakitja átt boolean valtozóból saját számmal értemezhető kategoriába 1 kategoria ha ha prémium az auto 0 kategoria ha nem prémuim majd ezt az adatott vissza tölti az AutoTipusTarolo metodus segitségével a az adatbázisba.
 <br><br>&emsp;**_Adatbázis integrációs teszt_**
 * test_MainAutotipusTablaCreate() ellenőrzi hogy létre hozza e a MainAutotipusTablaCreate függvény az autotipustablat
 * test_if_SideTable_Create()  ellenőrzi hogy létre hozza e a SidetablaCreator függvény a fajta,kategoria,környezetvédelmibesorolás táblákat
