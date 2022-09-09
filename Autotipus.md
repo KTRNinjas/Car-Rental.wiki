@@ -1,4 +1,4 @@
-# Ez így tök jó, meg minden, és maradjon is bent, de ez az autótípus funkció dokumentációja, nem az autótípusSQL dokumentációja, ami totál más függvényekkel operál, másik issue, és úgy általánosan az adatbázis feltöltése wiki page-hez tartozik.
+# Ez így tök jó, meg minden, és maradjon is bent, de ez az autótípus funkció dokumentációja, nem az autótípusSQL dokumentációja, ami totál más függvényekkel operál, másik issue, és úgy általánosan az adatbázis létrehozása wiki page-hez tartozik.
 # Az Autotipus Tábla szerkezete
 ##  Az Autó típus Tábla mezői
 * ID
