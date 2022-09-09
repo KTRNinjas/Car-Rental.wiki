@@ -127,7 +127,8 @@ Az autófelvétel honlapon a Képfelöltés gombra kattintva lehetséges több k
 * A kepFeltoltesDAO($carID, $path) beilleszti a car-images táblába a beérkező carID-t és a kép nevét, és visszatér a query eredményével
 * A getPicturesOfACarDAO($carID) metódus lekérdezi az összes ehhez a carID-hez tartozó kép nevét, azokat befejti egy tömbbe, és azzal tér vissza
 tesztek
-
+<br><br>&emsp;**_Integrációs tesztek_**
+* test_if_image_path_inserted(): Meghívja a kepFeltoltesDAO($carID,$path) metódust 1. carID-vel és tesztpath paht-szal. Ha az eredmény true, akkor a teszt átmegy. Végül törli a tesztpath nevű adatázis recordot.
 ### A FileMuveletek/Kepfeltoltes.php:
 Míg a DAO művelet csak egy képnév stringet tartalmaz, addig a szerverre ténylegesen a Kepfeltoltes.php file tárolja le az adott képte/képeket
 * A getTargetDir() metódus tér vissza a képek helyével, jelen esetben a Fileok/Autok hellyel
