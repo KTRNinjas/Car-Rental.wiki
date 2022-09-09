@@ -1,3 +1,4 @@
+# Kéne bele néhány kép a Home-ról, ezenkívül hiányos, nincs ledokumentálva az összes függvény, amit használ
 # Autólekérdezés
 A vásárló egy adott időintervalumban kereshet a nem foglalt autok között.
 ## Intervalumok
