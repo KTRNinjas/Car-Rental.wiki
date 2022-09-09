@@ -7,6 +7,7 @@ kezdoDATE- az intervalum kezdete/ a szürt időszak első napja
 vegDATE- az intervalum vége / a szürt időszak utolsó napja
 
 ## Érintett táblák
+##Ezt szét kéne szedni a ténylegesen érintett táblákra
 Auto tipusból:
 * Márka
 * Tipus
