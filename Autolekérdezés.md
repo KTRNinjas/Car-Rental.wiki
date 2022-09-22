@@ -7,18 +7,16 @@ kezdoDATE- az intervalum kezdete/ a szürt időszak első napja
 vegDATE- az intervalum vége / a szürt időszak utolsó napja
 
 ## Érintett táblák
-##Ezt szét kéne szedni a ténylegesen érintett táblákra
-Auto tipusból:
-* Márka
-* Tipus
-* Fajta 
-* Kategoria
-* Prémium díj
-* Hajtaslanc
-* Evjarat
-* Valtotipus
-* Napi Ár
-* Összár
+* Márka -autotipus tábla márka mezője
+* Tipus -autotipus tábla tipus mezője
+* Fajta -fajta táblából az autotipus táblában levő ID beazonositásával
+* Kategoria -kategoria táblából az autotipus táblában levő ID beazonositásával
+* Prémium díj -autotipus tábla tipus mezője 
+* Hajtaslanc -hajtaslanc táblából az cars táblában levő ID beazonositásával
+* Evjarat -a cars tábla Evjarat mezője 
+* Valtotipus -valtotipus táblából az cars táblában levő ID beazonositásával
+* Napi Ár- Ar tábla Ar mezője
+* Összár - AutolekerdezesService.php-ben számolunk ki a arSzamolo függvénnyel az ár és a napok számánka szorzatával
 
 ## Kapcsolatok
 * A két fő táblaban (cars és autotipus) vannak elraktározva az egyes autok tuljadonságainak kodja amit a mellék táblákból tudunk kinyerni
