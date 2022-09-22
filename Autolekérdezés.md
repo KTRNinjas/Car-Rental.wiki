@@ -30,14 +30,19 @@ vegDATE- az intervalum vége / a szürt időszak utolsó napja
 ##  Home oldal
 * A lekérdezés a home oldalon jelenik meg kezdetben 2 input mező és egy buton segitségével a dátum bevitele után egy táblázatott kapunk amiben a lehetséges választási lehetőségek vannak és azok paraméterei
 * A dátumok megváltozatássával megváltozhat az adat tábla is
-##Elfogadási tesztek:
+## Elfogadási tesztek:
 * test_Home_with_KezdonagyobbMintVegDate() leteszteli hogy egy kezdődátumnál kisebb vég dátum esetén hiba üzenetet kap a lekérdező
 * test_Home_with_KezdokissebbMintVegDate() tesztek itt három különböző intervalumba kérdez le a rendszer és keresi ki a lehetséges lefogalható autokat 2022.08.01-2022.08.15,2022.08.16-2022.09.10,2022.09.11-2022.09.30
 # Autolekerdesés Controller
 * autolekerdezes_controller autolekerdezes() metódusa figyeli, hogy az home honlapon megnyomták e a keresés gombot.
 1.  Ha megnyomták, küld egy kérést a AutolekerdezesService GetLekerdezesAutok($kedoDate, $Vegdate) metódusának, ahová a kért paramétereket a $_POST globális változóból szedi ki.
 2. Ha a GetLekerdezesAutok($kedoDate, $Vegdate) metódus üres tömbbel tér vissza, akkor ebben az intervalumban nincs lefoglalható auto
-3. Ha a GetLekerdezesAutok($kedoDate, $Vegdate) metodus nem üres tömbbel tér vissza, akkor kinyomtat egy táblázatott elöször a # # Autolekerdezesfejlec() a fejlécet majd a  AutolekerdezesBody() a táblázat törzsét az autok adataival.
+3. Ha a GetLekerdezesAutok($kedoDate, $Vegdate) metodus nem üres tömbbel tér vissza, akkor kinyomtat egy táblázatott elöször a 
+ Autolekerdezesfejlec() a fejlécet majd a  AutolekerdezesBody() a táblázat törzsét az autok adataival.
+* Autolekerdezesfejlec(): szerepe a lekérdezett autok táblázat fejlécének létrehozása ami 10 mezőt hoz létre 
+* AutolekerdezesBody(): szerepe a lekérdezett adatok táblázatba való rendezésének a szerepe
+*  autolekerdezes()É meghivja az AutolekerdezesBody függvénzt
+
 # Autolekerdezes Service:
 Visszatére a autolekérdes daoból kapott eredményekkel. 
 # Autolekéredes DAO:
