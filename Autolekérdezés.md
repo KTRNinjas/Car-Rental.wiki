@@ -48,5 +48,5 @@ vegDATE- az intervalum vége / a szürt időszak utolsó napja
 * arSzamolo kiszámolja az összárat a napiár a kezdoDATE és a VegDATE segitségével és visszakldi azt.     
  
 # Autolekéredes DAO:
-LekerdezesAutok_kivantIntervalumba() lekérdezis az adatábisból azokat az táblákat és ellemeket amik megfelelnek a paramétereknek.
+LekerdezesAutok_kivantIntervalumba() lekérdezis az adatábisból azokat az táblákat és ellemeket amik megfelelnek a paramétereknek. 0
  
