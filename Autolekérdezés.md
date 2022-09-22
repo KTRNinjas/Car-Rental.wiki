@@ -39,12 +39,14 @@ vegDATE- az intervalum vége / a szürt időszak utolsó napja
 2. Ha a GetLekerdezesAutok($kedoDate, $Vegdate) metódus üres tömbbel tér vissza, akkor ebben az intervalumban nincs lefoglalható auto
 3. Ha a GetLekerdezesAutok($kedoDate, $Vegdate) metodus nem üres tömbbel tér vissza, akkor kinyomtat egy táblázatott elöször a 
  Autolekerdezesfejlec() a fejlécet majd a  AutolekerdezesBody() a táblázat törzsét az autok adataival.
-* Autolekerdezesfejlec(): szerepe a lekérdezett autok táblázat fejlécének létrehozása ami 10 mezőt hoz létre 
-* AutolekerdezesBody(): szerepe a lekérdezett adatok táblázatba való rendezésének a szerepe
-*  autolekerdezes()É meghivja az AutolekerdezesBody függvénzt
+* Autolekerdezesfejlec: szerepe a lekérdezett autok táblázat fejlécének létrehozása ami 10 mezőt hoz létre 
+* AutolekerdezesBody: szerepe a lekérdezett adatok táblázatba való rendezésének a szerepe
+*  autolekerdezes: meghivja az AutolekerdezesBody függvénzt
 
 # Autolekerdezes Service:
-Visszatére a autolekérdes daoból kapott eredményekkel. 
+ * meghivodik az GetLekerdezesAutok függvény ami a $kezdoDATE, $vegDATE addatok tovább adja az AutoLekredezesDAO.php adatokat, meghivja a arSzamolo függvényt
+* arSzamolo kiszámolja az összárat a napiár a kezdoDATE és a VegDATE segitségével és visszakldi azt.     
+ 
 # Autolekéredes DAO:
 LekerdezesAutok_kivantIntervalumba() lekérdezis az adatábisból azokat az táblákat és ellemeket amik megfelelnek a paramétereknek.
  
